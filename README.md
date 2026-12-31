@@ -1,5 +1,7 @@
 # Risiti
 
+**Use it at [risiti-five.vercel.app](https://risiti-five.vercel.app).** Choose "Look around a sample business" to try it.
+
 Finds the business payments that have no eTIMS invoice, and writes the message asking for them. "Risiti" is Swahili for
 "receipt".
 
