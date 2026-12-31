@@ -24,12 +24,15 @@ self.addEventListener('activate', (event) => {
   )
 })
 
+// These files are the same for everyone. Some servers say they vary, and the saved copy would then be passed over.
+const ANY = { ignoreVary: true }
+
 /** This version first, then the one before. */
 const saved = (request) =>
   caches
     .open(CACHE)
-    .then((cache) => cache.match(request))
-    .then((found) => found ?? caches.match(request))
+    .then((cache) => cache.match(request, ANY))
+    .then((found) => found ?? caches.match(request, ANY))
 
 self.addEventListener('fetch', (event) => {
   const { request } = event
