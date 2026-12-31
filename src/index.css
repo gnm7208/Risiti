@@ -1,0 +1,140 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/instrument-sans';
+
+:root {
+  color-scheme: light;
+  --page: #eef0f3;
+  --surface: #ffffff;
+  --ink: #171a26;
+  --muted: #555b6e;
+  --line: #d2d6df;
+  --edge: #7b8296;
+  /* The blue-black of carbon paper. */
+  --accent: #2b3180;
+  --accent-text: #2b3180;
+  /* The three copies in a receipt book: pink is missing, yellow is asked for, green is here. */
+  --missing: #9c1846;
+  --missing-bg: #ffdbe4;
+  --missing-bar: #e0567f;
+  --asked: #664900;
+  --asked-bg: #ffedaa;
+  --asked-bar: #e3b325;
+  --good: #14623a;
+  --good-bg: #dcf2e4;
+  --good-bar: #3f9e6b;
+  --bad: #a81a2c;
+  --bad-bg: #fce6e8;
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --page: #12141c;
+  --surface: #1c1f2a;
+  --ink: #eceef5;
+  --muted: #a6acbd;
+  --line: #343949;
+  --edge: #7f879c;
+  --accent: #4a53b8;
+  --accent-text: #b7beff;
+  --missing: #ffb0c6;
+  --missing-bg: #461a2b;
+  --missing-bar: #d75a82;
+  --asked: #ffdc75;
+  --asked-bg: #3d3110;
+  --asked-bar: #c99c1c;
+  --good: #86dba8;
+  --good-bg: #16342a;
+  --good-bar: #3f9e6b;
+  --bad: #ff9da6;
+  --bad-bg: #40191f;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-edge: var(--edge);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-missing: var(--missing);
+  --color-missing-bg: var(--missing-bg);
+  --color-missing-bar: var(--missing-bar);
+  --color-asked: var(--asked);
+  --color-asked-bg: var(--asked-bg);
+  --color-asked-bar: var(--asked-bar);
+  --color-good-bar: var(--good-bar);
+  --color-good: var(--good);
+  --color-good-bg: var(--good-bg);
+  --color-bad: var(--bad);
+  --color-bad-bg: var(--bad-bg);
+  --font-sans: 'Instrument Sans Variable', system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background: var(--page);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    -webkit-tap-highlight-color: transparent;
+    scrollbar-color: var(--edge) transparent;
+  }
+  /* Keep a focused box clear of the bar along the bottom. */
+  html { scroll-padding-block: 1rem 9rem; }
+  button:not(:disabled) { cursor: pointer; }
+  :focus-visible {
+    outline: 3px solid var(--accent-text);
+    outline-offset: 3px;
+  }
+  h1, h2 { text-wrap: balance; }
+  ::selection {
+    background: var(--accent);
+    color: #fff;
+  }
+}
+
+@utility press {
+  transition: transform 140ms var(--ease-out-strong), background-color 140ms ease, border-color 140ms ease;
+  &:active:not(:disabled) { transform: scale(0.97); }
+}
+
+@utility enter {
+  transition: opacity 200ms var(--ease-out-strong), transform 200ms var(--ease-out-strong);
+  @starting-style {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* A strip torn off a till roll: the bottom edge is cut in small teeth. */
+@utility receipt {
+  background: var(--surface);
+  padding-bottom: 10px;
+  --teeth: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
+  mask: var(--teeth);
+}
+
+/* Hover only where there is a real pointer: a tap would leave these stuck on. */
+@utility hover-deepen {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not(:disabled) { background-color: color-mix(in oklab, var(--accent), black 14%); }
+  }
+}
+@utility hover-tint {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not(:disabled) { background-color: color-mix(in oklab, var(--accent-text) 8%, transparent); }
+  }
+}
+@utility hover-edge {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not(:disabled) { border-color: var(--accent-text); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .press, .enter { transition-property: background-color, border-color, opacity; }
+  .press:active:not(:disabled), .enter { transform: none; }
+}
