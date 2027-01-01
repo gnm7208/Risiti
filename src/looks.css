@@ -1,0 +1,69 @@
+/* The second look, chosen in Settings: the carbon-copy receipt book. Designed in Google Stitch.
+   Nothing here applies while <html data-look> is "classic". These rules sit outside Tailwind's layers, so they win. */
+[data-look='carbon'] {
+  /* Each page is a sheet of the book: pink for missing, yellow for asked, green for received. */
+  --page: #fad7df;
+  --surface: #fdebef;
+  --ink: #17264d;
+  --muted: #4a5272;
+  --line: #17264d;
+  --edge: #17264d;
+  --accent: #17264d;
+  --accent-text: #17264d;
+  --serial: #b01c27;
+  --missing-bg: #f4b3c3;
+  --missing: #7d0f34;
+  --asked-bg: #fbe38a;
+  --asked: #574000;
+  --good-bg: #bfe6cb;
+  --good: #0f4f2d;
+  --narrow: 'Ubuntu Sans Condensed', 'Ubuntu Condensed', 'Roboto Condensed', 'Arial Narrow', 'Instrument Sans Variable', sans-serif;
+}
+[data-look='carbon'][data-theme='dark'] {
+  --page: #2b1620;
+  --surface: #3a2030;
+  --ink: #fbe3ea;
+  --muted: #d3b3c0;
+  --line: #a98a9a;
+  --edge: #cfaabb;
+  --accent: #f4b3c3;
+  --accent-text: #ffc6d5;
+  --serial: #ff9ba6;
+}
+/* The sheet takes the colour of the one payment written on it. */
+[data-look='carbon']:not([data-theme='dark']):has([data-sheet='asked']) { --page: #fdf0bd; --surface: #fff8dc; }
+[data-look='carbon']:not([data-theme='dark']):has(:is([data-sheet='have'], [data-sheet='exempt'])) { --page: #d3efdb; --surface: #e9f8ed; }
+[data-look='carbon'][data-theme='dark']:has([data-sheet='asked']) { --page: #2a2410; --surface: #3a321a; --accent: #fbe38a; --accent-text: #fbe38a; }
+[data-look='carbon'][data-theme='dark']:has(:is([data-sheet='have'], [data-sheet='exempt'])) { --page: #12261a; --surface: #1d3526; --accent: #bfe6cb; --accent-text: #bfe6cb; }
+
+[data-look='carbon'] {
+  :is([class*='rounded']) { border-radius: 0; }
+  /* The holes where the sheet is bound into the book. */
+  body { background: radial-gradient(circle at 16px 17px, transparent 0 5px, var(--edge) 5.5px 6.5px, transparent 7px) 0 0 / 32px 34px repeat-x, linear-gradient(var(--edge), var(--edge)) 0 34px / 100% 1px no-repeat, var(--page); padding-top: 34px; }
+
+  :is(h1, h2, dt, nav[aria-label='Main'] a, a.bg-accent, button.bg-accent) { font-family: var(--narrow); text-transform: uppercase; letter-spacing: 0.02em; }
+  :is(h1, h2) { font-weight: 800; }
+
+  /* Printed boxes in place of a torn strip. */
+  .receipt { mask: none; padding-bottom: 0; border: 1.5px solid var(--line); background: var(--surface); }
+  .receipt > li { border-style: solid; }
+  .bg-surface { border-color: var(--line); }
+  :is(input, select, textarea):not([type='radio'], [type='checkbox'], [type='file']) { border: 1.5px solid var(--edge); background-color: var(--surface); }
+  :is(a, button, label).border-2 { border-width: 1.5px; }
+  dl:has(> div > dt > .size-3) { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1.5px solid var(--line); background: var(--surface); }
+  dl:has(> div > dt > .size-3) > div { padding: 0.55rem 0.6rem; }
+  dl:has(> div > dt > .size-3) > div + div { border-left: 1.5px solid var(--line); }
+  dl:has(> div > dt > .size-3) dt { color: var(--ink); font-size: 0.85rem; font-weight: 700; white-space: nowrap; }
+  dl:has(> div > dt > .size-3) dd { white-space: nowrap; font-size: clamp(0.8rem, 3.9vw, 1.5rem); font-family: var(--narrow); }
+
+  /* A rubber stamp for the state. */
+  .text-sm.font-semibold.whitespace-nowrap:is(.bg-missing-bg, .bg-asked-bg, .bg-good-bg) { border: 1.5px solid currentColor; font-family: var(--narrow); text-transform: uppercase; letter-spacing: 0.04em; }
+
+  label:has(:checked):not(:has([type='checkbox'])) { background: var(--accent); }
+  nav[aria-label='Main'] { background: var(--page); border-color: var(--line); border-width: 1.5px 0 0; }
+  nav[aria-label='Main'] a[aria-current='page'] { background: var(--accent); color: #fff; }
+}
+[data-look='carbon'][data-theme='dark'] {
+  :is(.bg-accent, nav[aria-label='Main'] a[aria-current='page']), label:has(:checked):not(:has([type='checkbox'])) { color: #2b1620; }
+}
+@media (width >= 40rem) { [data-look='carbon'] nav[aria-label='Main'] { border-width: 0 0 1.5px; } }

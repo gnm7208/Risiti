@@ -23,6 +23,13 @@ small businesses pay by M-PESA and find out which invoices are missing when the 
 
 It works without internet once opened, and nothing leaves the device. It does not connect to KRA or M-PESA.
 
+## A second look
+
+**Settings → Look → Carbon copy** redraws the app as a carbon receipt book. A payment’s page is pink with no invoice, yellow once you have asked and green once you have it. The classic look stays the one
+you start with, and you can change back at any time. Both looks work in light and dark, and only the drawing changes.
+
+The second look is all in `src/looks.css`, under `[data-look]` on the `<html>` element. It was designed with Google Stitch.
+
 ## Run it
 
 ```bash

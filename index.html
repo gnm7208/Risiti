@@ -11,13 +11,16 @@
     <script>
       // Pick the colours before the first paint. src/lib/theme.ts does the same later.
       ;(function () {
-        var theme
+        var saved = {}
         try {
-          theme = JSON.parse(localStorage.getItem('risiti.settings') || '{}').theme
+          saved = JSON.parse(localStorage.getItem('risiti.settings') || '{}') || {}
         } catch (e) {}
+        var theme = saved.theme
+        var second = saved.look === 'carbon'
+        document.documentElement.dataset.look = second ? 'carbon' : 'classic'
         var dark = theme === 'dark' || (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
         document.documentElement.dataset.theme = dark ? 'dark' : 'light'
-        if (dark) document.querySelector('meta[name="theme-color"]').content = '#12141c'
+        document.querySelector('meta[name="theme-color"]').content = second ? (dark ? '#2b1620' : '#fad7df') : dark ? '#12141c' : '#eef0f3'
       })()
     </script>
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />

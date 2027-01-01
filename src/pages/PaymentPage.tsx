@@ -60,7 +60,7 @@ export function PaymentPage() {
   if (paymentId && (!payment || !owner)) return leaving ? null : <Navigate to="/" replace />
 
   return (
-    <main className={page}>
+    <main className={page} data-sheet={have ? 'have' : payment?.asked ? 'asked' : 'missing'}>
       {owner ? <BackLink to={`/suppliers/${owner.id}`}>{owner.name}</BackLink> : <BackLink to="/add">Add</BackLink>}
       <h1 className="mt-1 text-4xl font-bold">{payment ? ksh(payment.amount) : 'Write in a payment'}</h1>
       {fixed && <p className="mt-1 text-lg text-muted">{dayName(payment!.day)}, M-PESA {payment!.code}</p>}

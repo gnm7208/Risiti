@@ -7,6 +7,7 @@ import { loadBook } from './hooks/useBook'
 import { startOffline } from './lib/offline'
 import { applyTheme } from './lib/theme'
 import './index.css'
+import './looks.css'
 
 applyTheme()
 void loadBook()

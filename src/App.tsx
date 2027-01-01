@@ -24,8 +24,8 @@ function useScrollToTop() {
 
 export default function App() {
   useScrollToTop()
-  const { theme } = useSettings()
-  useEffect(applyTheme, [theme])
+  const { theme, look } = useSettings()
+  useEffect(applyTheme, [theme, look])
   // The records open in a few milliseconds. Showing the welcome page first would look as if it were empty.
   if (useStatus() === 'loading') return null
   return (
